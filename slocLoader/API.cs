@@ -91,6 +91,7 @@ public static partial class API
 
     #endregion
 
+    [Obsolete($"Use {nameof(ToPrimitiveToyType)}", true)]
     public static PrimitiveType ToPrimitiveType(this ObjectType type) => type switch
     {
         ObjectType.Cube => PrimitiveType.Cube,
@@ -99,6 +100,17 @@ public static partial class API
         ObjectType.Cylinder => PrimitiveType.Cylinder,
         ObjectType.Plane => PrimitiveType.Plane,
         ObjectType.Quad => PrimitiveType.Quad,
+        _ => throw new ArgumentOutOfRangeException(nameof(type), type, "A non-primitive type was supplied")
+    };
+
+    public static PrimitiveToyType ToPrimitiveToyType(this ObjectType type) => type switch
+    {
+        ObjectType.Cube => PrimitiveToyType.Cube,
+        ObjectType.Sphere => PrimitiveToyType.Sphere,
+        ObjectType.Capsule => PrimitiveToyType.Capsule,
+        ObjectType.Cylinder => PrimitiveToyType.Cylinder,
+        ObjectType.Plane => PrimitiveToyType.Plane,
+        ObjectType.Quad => PrimitiveToyType.Quad,
         _ => throw new ArgumentOutOfRangeException(nameof(type), type, "A non-primitive type was supplied")
     };
 

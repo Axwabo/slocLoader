@@ -193,7 +193,7 @@ public static partial class API
             throw new InvalidOperationException("Primitive prefab is not set! Make sure to spawn objects after the prefabs have been loaded.");
         var toy = Object.Instantiate(PrimitivePrefab);
         var flags = primitive.Flags;
-        var primitiveType = primitive.Type.ToPrimitiveType();
+        var primitiveType = primitive.Type.ToPrimitiveToyType();
         toy.ApplyCommonData(primitive, parent, out var o, out var sloc);
         toy.PrimitiveType = primitiveType;
         toy.MaterialColor = primitive.MaterialColor;
@@ -249,8 +249,6 @@ public static partial class API
         data.GlobalTransform = o.TryGetComponent(out WaypointBase _);
         if (structure.RemoveDefaultLoot && o.TryGetComponent(out Locker locker))
             locker.Loot = [];
-        if (o.TryGetComponent(out StructurePositionSync sync))
-            sync.Start();
         return o;
     }
 
