@@ -1,6 +1,7 @@
 ﻿using AdminToys;
 using HarmonyLib;
 using LabApi.Events.Handlers;
+using LabApi.Features;
 using LabApi.Loader.Features.Plugins;
 using MapGeneration;
 using slocLoader.AutoObjectLoader;
@@ -15,8 +16,7 @@ public sealed class slocPlugin : Plugin<slocConfig>
     public override string Name => "slocLoader";
     public override string Description => "A plugin that loads sloc files.";
     public override string Author => "Axwabo";
-    public override Version Version => GetType().Assembly.GetName().Version;
-    public override Version RequiredApiVersion { get; } = new(1, 0, 0);
+    public override Version RequiredApiVersion { get; } = new(LabApiProperties.CompiledVersion);
 
     private Harmony _harmony;
 
@@ -35,7 +35,7 @@ public sealed class slocPlugin : Plugin<slocConfig>
             Logger.Error("Patching failed! Nested object scaling will behave weirdly!\n" + e);
         }
 
-        if (Config?.AutoLoad ?? true)
+        if (Config.AutoLoad)
             try
             {
                 AutomaticObjectLoader.LoadObjects();

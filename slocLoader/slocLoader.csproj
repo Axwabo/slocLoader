@@ -4,7 +4,7 @@
         <LangVersion>13</LangVersion>
         <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
         <PlatformTarget>x64</PlatformTarget>
-        <Version>6.1.0</Version>
+        <Version>6.1.1</Version>
     </PropertyGroup>
 
     <ItemGroup>
@@ -20,6 +20,6 @@
     <ItemGroup>
         <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.3" PrivateAssets="all" />
         <PackageReference Include="Lib.Harmony" Version="2.2.2" />
-        <PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.1" />
+        <PackageReference Include="Northwood.LabAPI" Version="2.0.0-beta.2" />
     </ItemGroup>
 </Project>
